@@ -1,13 +1,5 @@
 ---
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
-import '../global.css';
-interface Props {
-  title: string;
-  description?: string;
-}
-
-const { title, description = "FarukGSM - Atakent, Şehitkamil'de İletişim, Fatura Ödeme ve Sigorta Merkezi" } = Astro.props;
+const { title = "FarukGSM - Gaziantep Şehitkamil Türk Telekom Bayi & Telefoncu", description = "Gaziantep Şehitkamil Atakent'te güvenilir Türk Telekom internet başvurusu, sıfır hat işlemleri, premium telefon kılıfı, şarj aleti ve sigorta/DASK merkezi." } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -15,25 +7,33 @@ const { title, description = "FarukGSM - Atakent, Şehitkamil'de İletişim, Fat
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | FarukGSM Gaziantep</title>
     
-    <!-- Ultra SEO Meta Etiketleri -->
-    <meta name="description" content="Gaziantep Şehitkamil Atakent'te güvenilir Türk Telekom Bayisi ve mobil aksesuar merkezi. Türk Telekom yeni hat, fatura ödeme ve ev interneti altyapı başvurusu." />
-    <meta name="keywords" content="gaziantep telefoncu, türk telekom bayisi, atakent bayi, türktelekom internet, şehitkamil telefoncu, farukgsm, fatura ödeme merkezi gaziantep" />
+    <!-- Canlı Arama Sonuçları İçin Başlık (Title) -->
+    <title>{title} | Türk Telekom & Mobil Aksesuar</title>
+
+    <!-- Google Arama Detay Metni (Description) - Max 160 Karakter Ultra SEO -->
+    <meta name="description" content={description} />
+    
+    <!-- Hedef Anahtar Kelimeler (Keywords) -->
+    <meta name="keywords" content="türk telekom gaziantep, türk telekom internet başvurusu, telefon kılıfı, telefon şarj aleti gaziantep, gaziantep telefoncu, şehitkamil telefoncu, atakent telefoncu, farukgsm, gaziantep fatura ödeme, dask sigorta gaziantep, gaziantep mobil aksesuar, powerbank gaziantep" />
     <meta name="author" content="FarukGSM" />
     <meta name="robots" content="index, follow" />
-    
-    <!-- Geo Location (Google Harita ve Yerel Arama Botları İçin Konum Doğrulama) -->
+
+    <!-- Open Graph / Facebook & WhatsApp Paylaşım SEO'su -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://farukgsm.com.tr/" />
+    <meta property="og:title" content="FarukGSM - Gaziantep Türk Telekom İnternet Başvurusu & Telefoncu" />
+    <meta property="og:description" content="Gaziantep Şehitkamil'de en trend telefon kılıfları, şarj aletleri ve hızlı Türk Telekom ev interneti altyapı başvuruları." />
+
+    <!-- Geo Location (Google Harita ve Yerel Arama Botları İçin Gaziantep Konum Doğrulama) -->
     <meta name="geo.region" content="TR-27" />
-    <meta name="geo.platename" content="Gaziantep" />
-    
+    <meta name="geo.placename" content="Gaziantep" />
+    <meta name="geo.position" content="37.06622;37.38332" />
+    <meta name="ICBM" content="37.06622, 37.38332" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="bg-[#070B19] text-slate-100 font-['Inter',sans-serif] min-h-screen flex flex-col justify-between overflow-x-hidden">
-    <Navbar />
-    <main class="flex-grow">
-      <slot />
-    </main>
-    <Footer />
+  <body class="bg-[#070B19] text-slate-100 font-['Inter',sans-serif] min-h-screen flex flex-col justify-between m-0 p-0">
+    <slot />
   </body>
 </html>
