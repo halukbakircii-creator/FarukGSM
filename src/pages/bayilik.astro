@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Clean Code Prensibi: Verileri kodun içinde boğmamak için dizi (array) olarak tanımlıyoruz.
+const sahisBelgeleri = [
+  "Vergi Levhası",
+  "Gerçek kişilik veya adi ortaklık ise gerçek kişilerin kimlik fotokopileri",
+  "Esnaf veya Ticaret Odası kayıt belgesinin aslı veya onaylı sureti",
+  "Varsa başvuru sahibine ait güncel Findeks raporları",
+  "Noter onaylı imza beyanı / İmza sirküleri",
+  "Adi ortaklık ise ortaklık sözleşmesi",
+  "Adres bildirir belge (İkametgâh veya son 3 aya ait isme kayıtlı fatura)",
+  "Temsilci lokasyonunu gösterir içeriden ve dışarıdan son 1 ayda çekilmiş fotoğraflar",
+  "Temsilcilik elektronik ortamda yapılacak ise ekran görüntüsü resimleri",
+  "Vergi borcu bulunmadığına dair alınacak belge / Vergi borcu bilgisi belgesi",
+  "SGK prim borcu bulunmadığına dair alınacak belge / SGK prim borcu bilgisi belgesi",
+  "Geçmişte yetkisiz döviz alım satımı yapılmadığına ve yapılmayacağına dair beyanname",
+  "Gerçek kişi ve adi ortaklıklarda gerçek kişilerin adli sicil kaydı (Arşiv kayıtlı)",
+  "Şube var ise, şubelerin vergi levhaları / Yoklama fişi"
+];
+
+const tuzelBelgeleri = [
+  "Vergi Levhası",
+  "Ticaret Sicil Gazetesi",
+  "Noter onaylı imza sirküsü",
+  "Temsile yetkili kişi ve ortakların kimlik fotokopileri",
+  "Tüm ortaklara ait güncel Findeks raporları",
+  "Adres bildirir belge (İmza yetkililerine ve %25 üzeri pay sahiplerine ait ikametgâh/fatura)",
+  "Temsilci lokasyonunu gösterir içeriden ve dışarıdan son 1 ayda çekilmiş fotoğraflar",
+  "Temsilcilik elektronik ortamda yapılacak ise ekran görüntüsü resimleri",
+  "Son döneme ait Kurumlar Vergisi beyannamesi sureti ve mali tablolar",
+  "Vergi borcu bulunmadığına dair alınacak belge / Vergi borcu bilgisi belgesi",
+  "SGK prim borcu bulunmadığına dair alınacak belge / SGK prim borcu bilgisi belgesi",
+  "Geçmişte yetkisiz döviz alım satımı yapılmadığına ve yapılmayacağına dair beyanname",
+  "Tüzel kişilerde tüm ortakların ve temsile yetkili kişilerin adli sicil kaydı (Arşiv kayıtlı)",
+  "Şube var ise, şubelerin vergi levhaları / Yoklama fişi"
+];
+---
+
+<BaseLayout title="Fatura Bayilik Başvurusu | Kurumsal Altyapı">
+  <section class="py-12 max-w-4xl mx-auto px-4">
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Fatura Ödeme Sistemi Bayilik Başvurusu</h1>
+      <p class="text-slate-600 mt-2">FarukGSM altyapısıyla fatura ödeme merkezi olmak isteyen bayiler için ön başvuru ekranı.</p>
+    </div>
+
+    <!-- Şirket Türü Seçimi (Dinamik Tab Yapısı) -->
+    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">1. Şirket Türünüzü Seçiniz</h2>
+      <div class="grid grid-cols-2 gap-4 mb-8">
+        <button id="btn-sahis" class="py-3 px-4 rounded-xl font-medium border-2 border-blue-600 bg-blue-50 text-blue-600 transition-all text-center cursor-pointer">
+          Gerçek Kişi / Şahıs Şirketi
+        </button>
+        <button id="btn-tuzel" class="py-3 px-4 rounded-xl font-medium border-2 border-slate-200 text-slate-600 hover:border-slate-300 transition-all text-center cursor-pointer">
+          Tüzel Kişi (Ltd. Şti. / A.Ş.)
+        </button>
+      </div>
+
+      <!-- Gerekli Belgeler Listesi -->
+      <h2 class="text-lg font-bold text-slate-800 mb-4">2. Hazırlamanız Gereken Evraklar</h2>
+      
+      <!-- Şahıs Şirketi Belgeleri -->
+      <ul id="liste-sahis" class="space-y-2.5 text-slate-600 text-sm">
+        {sahisBelgeleri.map((belge) => (
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-lg border border-slate-100">
+            <span class="text-blue-500 font-bold">✓</span>
+            <span>{belge}</span>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Tüzel Kişi Belgeleri (Başlangıçta Gizli) -->
+      <ul id="liste-tuzel" class="space-y-2.5 text-slate-600 text-sm hidden">
+        {tuzelBelgeleri.map((belge) => (
+          <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-lg border border-slate-100">
+            <span class="text-indigo-500 font-bold">✓</span>
+            <span>{belge}</span>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Harekete Geçirici Buton -->
+      <div class="mt-10 pt-6 border-t border-slate-100 text-center">
+        <p class="text-slate-600 text-sm mb-4">Evraklarınız hazır mı? Başvurunuzu hızlıca tamamlamak için evraklarınızı doğrudan WhatsApp hattımıza iletebilirsiniz.</p>
+        <a href="https://wa.me/905539112728?text=Merhaba,%20FarukGSM%20fatura%20bayilik%20başvurusu%20için%20gerekli%20evrakları%20hazırladım." target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3 rounded-xl inline-flex items-center gap-2 shadow-sm transition-all transform hover:-translate-y-0.5">
+          <span>Evrakları WhatsApp'tan Gönder</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vanilla JS ile Dinamik Arayüz Yönetimi -->
+  <script>
+    const btnSahis = document.getElementById('btn-sahis');
+    const btnTuzel = document.getElementById('btn-tuzel');
+    const listeSahis = document.getElementById('liste-sahis');
+    const listeTuzel = document.getElementById('liste-tuzel');
+
+    btnSahis.addEventListener('click', () => {
+      // Buton stilleri
+      btnSahis.className = 'py-3 px-4 rounded-xl font-medium border-2 border-blue-600 bg-blue-50 text-blue-600 transition-all text-center cursor-pointer';
+      btnTuzel.className = 'py-3 px-4 rounded-xl font-medium border-2 border-slate-200 text-slate-600 hover:border-slate-300 transition-all text-center cursor-pointer';
+      // Liste göster/gizle
+      listeSahis.classList.remove('hidden');
+      listeTuzel.classList.add('hidden');
+    });
+
+    btnTuzel.addEventListener('click', () => {
+      // Buton stilleri
+      btnTuzel.className = 'py-3 px-4 rounded-xl font-medium border-2 border-indigo-600 bg-indigo-50 text-indigo-600 transition-all text-center cursor-pointer';
+      btnSahis.className = 'py-3 px-4 rounded-xl font-medium border-2 border-slate-200 text-slate-600 hover:border-slate-300 transition-all text-center cursor-pointer';
+      // Liste göster/gizle
+      listeTuzel.classList.remove('hidden');
+      listeSahis.classList.add('hidden');
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import '../global.css';
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "FarukGSM - Atakent, Şehitkamil'de İletişim, Fatura Ödeme ve Sigorta Merkezi" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | FarukGSM</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#070B19] text-slate-100 font-['Inter',sans-serif] min-h-screen flex flex-col justify-between overflow-x-hidden">
+    <Navbar />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
