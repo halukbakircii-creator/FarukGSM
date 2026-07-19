@@ -15,12 +15,19 @@ const { title, description = "FarukGSM - Atakent, Şehitkamil'de İletişim, Fat
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | FarukGSM Gaziantep</title>
+    
+    <!-- Ultra SEO Meta Etiketleri -->
+    <meta name="description" content="Gaziantep Şehitkamil Atakent'te güvenilir Türk Telekom Bayisi ve mobil aksesuar merkezi. Türk Telekom yeni hat, fatura ödeme ve ev interneti altyapı başvurusu." />
+    <meta name="keywords" content="gaziantep telefoncu, türk telekom bayisi, atakent bayi, türktelekom internet, şehitkamil telefoncu, farukgsm, fatura ödeme merkezi gaziantep" />
+    <meta name="author" content="FarukGSM" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Geo Location (Google Harita ve Yerel Arama Botları İçin Konum Doğrulama) -->
+    <meta name="geo.region" content="TR-27" />
+    <meta name="geo.platename" content="Gaziantep" />
+    
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title} | FarukGSM</title>
-    <meta name="description" content={description} />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#070B19] text-slate-100 font-['Inter',sans-serif] min-h-screen flex flex-col justify-between overflow-x-hidden">
     <Navbar />
